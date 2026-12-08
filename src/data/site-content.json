@@ -1,0 +1,151 @@
+{
+  "site": {
+    "name": "Santosh Shrestha",
+    "firstName": "Santosh",
+    "tagline": "Entrepreneur • Founder • Builder",
+    "seoTitle": "Santosh Shrestha — Entrepreneur, Founder & Builder",
+    "seoDescription": "Santosh Shrestha is an entrepreneur and founder who builds ideas into real businesses and products. Exploring technology, ventures, and product building.",
+    "copyright": "© 2026 Santosh Shrestha. All rights reserved.",
+    "social": {
+      "github": "https://github.com/Santoshshr",
+      "linkedin": "https://www.linkedin.com/in/santosh-shrestha-861120221/",
+      "email": "santosh.shrestha@inocyte.com"
+    }
+  },
+  "navigation": [
+    {
+      "label": "Ventures",
+      "href": "#ventures"
+    },
+    {
+      "label": "Thinking",
+      "href": "#about"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "hero": {
+    "badge": "Santosh Shrestha",
+    "headlineLine1": "I build ideas",
+    "headlineLine2": "into businesses.",
+    "subheadline": "I turn ambitious ideas into products, experiences, and ventures — combining technology, design, and execution to build things that matter.",
+    "primaryCtaLabel": "Explore my work",
+    "primaryCtaHref": "#focus",
+    "secondaryCtaLabel": "Let's connect",
+    "secondaryCtaHref": "#contact",
+    "nodes": [
+      {
+        "id": "idea",
+        "label": "Idea",
+        "desc": "Hypothesis",
+        "yOffset": 20
+      },
+      {
+        "id": "build",
+        "label": "Build",
+        "desc": "Prototype",
+        "yOffset": -20
+      },
+      {
+        "id": "test",
+        "label": "Test",
+        "desc": "Validation",
+        "yOffset": 10
+      },
+      {
+        "id": "launch",
+        "label": "Launch",
+        "desc": "Market",
+        "yOffset": -10
+      },
+      {
+        "id": "business",
+        "label": "Business",
+        "desc": "Scale",
+        "yOffset": 15
+      }
+    ]
+  },
+  "focus": {
+    "heading": "What I'm focused on.",
+    "items": [
+      {
+        "num": "01",
+        "title": "Building products"
+      },
+      {
+        "num": "02",
+        "title": "Exploring ventures"
+      },
+      {
+        "num": "03",
+        "title": "Technology & systems"
+      },
+      {
+        "num": "04",
+        "title": "Business execution"
+      }
+    ]
+  },
+  "ventures": {
+    "heading": "Building ventures, not just projects.",
+    "subtitle": "Ventures are ideas actively being developed into independent, sustainable businesses.",
+    "items": []
+  },
+  "about": {
+    "heading": "Building beyond the idea.",
+    "body": "I combine entrepreneurship, technology, and product thinking to execute on ambitious ideas. My approach is rooted in rapid experimentation and rigorous execution. It’s not just about writing code; it’s about turning concepts into scalable products and transforming products into sustainable ventures.",
+    "principles": [
+      {
+        "num": "01",
+        "title": "Think long-term",
+        "desc": "Build systems and ventures that endure and compound in value over decades."
+      },
+      {
+        "num": "02",
+        "title": "Build fast",
+        "desc": "Speed of execution is a feature. Ship early, gather real-world data, and iterate."
+      },
+      {
+        "num": "03",
+        "title": "Learn constantly",
+        "desc": "Every experiment, failure, and success is a data point for the next iteration."
+      },
+      {
+        "num": "04",
+        "title": "Create real value",
+        "desc": "Solve genuine problems. Avoid hype. Focus on fundamentals that move the needle."
+      }
+    ]
+  },
+  "now": {
+    "headingLine1": "CURRENTLY",
+    "headingLine2": "BUILDING.",
+    "subheading": "03 things.",
+    "items": [
+      {
+        "num": "01",
+        "title": "Building products.",
+        "desc": "Shipping robust software solutions that solve genuine user problems."
+      },
+      {
+        "num": "02",
+        "title": "Exploring new business ideas.",
+        "desc": "Testing market hypotheses and validating potential ventures."
+      },
+      {
+        "num": "03",
+        "title": "Learning through execution.",
+        "desc": "Refining technical and operational skills by actively building."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "HAVE AN IDEA?",
+    "subheading": "Let's build it.",
+    "primaryCtaLabel": "Start a conversation",
+    "secondaryCtaLabel": "LinkedIn"
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "profile": {
+    "name": "Santosh Shrestha",
+    "shortName": "Santosh",
+    "title": "Technology Entrepreneur & Product Builder",
+    "positioning": "I build digital products and businesses that solve real problems.",
+    "supportingText": "I work across business, technology, and product development — taking ideas from early plans to working products.",
+    "location": "Kathmandu, Nepal",
+    "locationTagline": "Kathmandu, Nepal · Working globally.",
+    "email": "santosh.shrestha@inocyte.com",
+    "linkedin": "https://www.linkedin.com/in/santosh-shrestha-861120221/",
+    "github": "https://github.com/Santoshshr",
+    "portraitUrl": "/uploads/ventures/5156f54b-5f9b-4ee4-8da7-47c2bd4d19de.png",
+    "cvUrl": "",
+    "copyright": "© 2026 Santosh Shrestha. All rights reserved."
+  },
+  "home": {
+    "heroHeadlinePrefix": "I build digital products and businesses that solve",
+    "heroHeadlineAccent": "real problems.",
+    "primaryCtaLabel": "View My Work",
+    "secondaryCtaLabel": "Contact Me",
+    "introHeading": "Business thinking backed by solid engineering.",
+    "introLead": "I plan, build, and grow digital products that fix real business problems.",
+    "introBody": "My work covers online marketplaces, business software, and restaurant technology. I focus on keeping systems simple, testing them with real users, and improving them step by step.",
+    "philosophyPrefix": "Good software solves a clear problem simply. Build what works, test it with real users early, and improve through",
+    "philosophyAccent": "steady execution",
+    "philosophySuffix": "over time.",
+    "contactBannerHeadingPrefix": "Have an idea worth",
+    "contactBannerHeadingAccent": "building?",
+    "contactBannerSubheading": "Get in touch to discuss your project, business, or partnership.",
+    "contactBannerCtaLabel": "Get in Touch"
+  },
+  "about": {
+    "introHeadline": "Turning practical ideas into working products and businesses.",
+    "introLead": "I am Santosh Shrestha, a technology entrepreneur and product builder based in Kathmandu, Nepal.",
+    "biography": [
+      "I work across business, software engineering, and product development. I use technology as a practical tool to solve everyday business problems.",
+      "Across e-commerce, business software, and food technology, I focus on building clear, reliable systems from initial planning through to launch."
+    ],
+    "journey": [
+      "My work starts with spotting daily problems in retail and small business operations, then building straightforward software to fix them.",
+      "Through ventures like Chaahiyo, Zorpido Cloud, and Zorpido Cafe — along with international e-commerce work — I continue to bring technology and business operations together."
+    ],
+    "philosophy": [
+      {
+        "index": "01",
+        "title": "Keep it simple",
+        "detail": "Good products start with a clear problem. Simple, reliable tools work better than complicated ones."
+      },
+      {
+        "index": "02",
+        "title": "Learn by building",
+        "detail": "Ideas only prove their value when built and tested with real users and real workflows."
+      },
+      {
+        "index": "03",
+        "title": "Build to last",
+        "detail": "Clean code, clear structure, and sound business basics pay off over the long term."
+      }
+    ],
+    "verifiedResponsibilities": [
+      {
+        "role": "Founder & Product Architect — Chaahiyo",
+        "scope": "Leading product planning, system design, and technical development for an independent online store and multi-vendor marketplace."
+      },
+      {
+        "role": "Founder & Systems Architect — Zorpido Cloud",
+        "scope": "Designing and building cloud business management software for small and medium-sized businesses."
+      },
+      {
+        "role": "Founder & Product Builder — Zorpido Cafe",
+        "scope": "Developing a restaurant business along with its digital ordering and daily operations software."
+      },
+      {
+        "role": "E-commerce Contributor — Hempmandu Australia",
+        "scope": "Contributing to online store development for an Australian retail business."
+      }
+    ],
+    "technologyInterests": [
+      "Online stores and multi-vendor marketplaces",
+      "Cloud software for small and medium-sized businesses",
+      "Backend systems built with Python, Django, PostgreSQL, Redis, and Celery",
+      "Modern web apps built with React, Next.js, and TypeScript",
+      "Digital tools for retail, service, and restaurant operations"
+    ],
+    "professionalInterests": [
+      "E-commerce growth in emerging markets",
+      "Practical software for small businesses",
+      "Product planning and technical leadership",
+      "Long-term venture building and business partnerships"
+    ]
+  },
+  "expertise": {
+    "headingPrefix": "Practical engineering built for",
+    "headingAccent": "real businesses.",
+    "subheading": "I build dependable web systems, clean databases, and software that supports daily business work.",
+    "coreTechnologies": [
+      "Python",
+      "Django",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "REST APIs",
+      "Tailwind CSS"
+    ],
+    "categories": [
+      {
+        "index": "01",
+        "title": "Product Development",
+        "summary": "Taking ideas from early plans to working digital products with clear scope and regular improvements.",
+        "focusAreas": [
+          "Turning ideas into clear product plans",
+          "Designing workflows for daily business tasks",
+          "Releasing updates based on real user feedback"
+        ],
+        "technologies": [
+          "Product Planning",
+          "Prototyping",
+          "Iterative Delivery"
+        ]
+      },
+      {
+        "index": "02",
+        "title": "Software Engineering",
+        "summary": "Building clean, reliable web applications with strong backend code and responsive user interfaces.",
+        "focusAreas": [
+          "Full-stack web application development",
+          "API design, user login, and access controls",
+          "Readable, maintainable, and secure code"
+        ],
+        "technologies": [
+          "Python",
+          "Django",
+          "TypeScript",
+          "React",
+          "Next.js",
+          "Tailwind CSS"
+        ]
+      },
+      {
+        "index": "03",
+        "title": "Technology Architecture",
+        "summary": "Designing dependable technical foundations that stay fast, secure, and easy to maintain.",
+        "focusAreas": [
+          "Database design and query performance",
+          "Background job processing and caching",
+          "Role-based permissions and activity tracking"
+        ],
+        "technologies": [
+          "PostgreSQL",
+          "Redis",
+          "Celery",
+          "REST APIs"
+        ]
+      },
+      {
+        "index": "04",
+        "title": "E-commerce Systems",
+        "summary": "Building online stores and multi-vendor marketplaces for retail and local sellers.",
+        "focusAreas": [
+          "Product catalogs, stock tracking, and pricing",
+          "Seller onboarding and order management",
+          "Fast, mobile-friendly shopping and checkout"
+        ],
+        "technologies": [
+          "Multi-Vendor Marketplaces",
+          "Django",
+          "PostgreSQL",
+          "Next.js"
+        ]
+      },
+      {
+        "index": "05",
+        "title": "SaaS Platforms",
+        "summary": "Building cloud software that helps small and medium-sized businesses manage daily work in one place.",
+        "focusAreas": [
+          "Separate, secure accounts for each business customer",
+          "Clear dashboards and organized business records",
+          "Modular features that grow with the business"
+        ],
+        "technologies": [
+          "Python",
+          "Django",
+          "PostgreSQL",
+          "React",
+          "Redis"
+        ]
+      },
+      {
+        "index": "06",
+        "title": "Business Technology",
+        "summary": "Replacing manual, paper, or spreadsheet processes with practical software that saves time.",
+        "focusAreas": [
+          "Moving daily operations online",
+          "Matching software choices to real business goals",
+          "Connecting customer apps with back-office tools"
+        ],
+        "technologies": [
+          "Process Digitization",
+          "Operations Systems",
+          "Reporting"
+        ]
+      },
+      {
+        "index": "07",
+        "title": "Technical Leadership",
+        "summary": "Guiding product and engineering decisions with a focus on clarity, speed, and reliability.",
+        "focusAreas": [
+          "Making practical technical choices",
+          "Keeping business goals and engineering aligned",
+          "Maintaining quality while moving quickly"
+        ],
+        "technologies": [
+          "Architecture Review",
+          "Execution",
+          "System Design"
+        ]
+      }
+    ]
+  },
+  "insights": {
+    "headingPrefix": "Notes on building products and",
+    "headingAccent": "real businesses.",
+    "subheading": "I share short, practical articles based directly on my product and business work.",
+    "articles": [],
+    "plannedTopics": [
+      {
+        "index": "01",
+        "title": "Building digital businesses from Nepal",
+        "description": "What it takes to build lasting technology businesses from Kathmandu for local and global markets."
+      },
+      {
+        "index": "02",
+        "title": "Building multi-vendor marketplaces",
+        "description": "Practical lessons on seller onboarding, catalog setup, and running both direct retail and third-party sales."
+      },
+      {
+        "index": "03",
+        "title": "SaaS product development",
+        "description": "How to design cloud software that solves everyday problems for small and medium-sized businesses."
+      },
+      {
+        "index": "04",
+        "title": "Technology for small businesses",
+        "description": "Why simple, focused tools work better than complex enterprise software for growing businesses."
+      },
+      {
+        "index": "05",
+        "title": "Product architecture and development",
+        "description": "Designing clean databases, strong security defaults, and systems without unnecessary complexity."
+      },
+      {
+        "index": "06",
+        "title": "Entrepreneurship and execution",
+        "description": "Moving from an idea to a working product, testing with real users, and improving steadily."
+      }
+    ]
+  },
+  "contact": {
+    "headingPrefix": "Have an idea worth",
+    "headingAccent": "building?",
+    "subheading": "I welcome messages from founders, investors, business partners, and teams working on useful products.",
+    "locationNote": "Open to remote and international work."
+  }
+}
