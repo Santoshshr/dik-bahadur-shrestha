@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
 import "../index.css";
 import { SiteChrome } from "../components/editorial/SiteChrome";
 import { PROFILE, SITE_URL } from "../data/portfolio";
@@ -83,6 +84,7 @@ export default async function RootLayout({
       </head>
       <body>
         <SiteChrome profile={frontendContent.profile}>{children}</SiteChrome>
+        <Analytics />
       </body>
     </html>
   );
