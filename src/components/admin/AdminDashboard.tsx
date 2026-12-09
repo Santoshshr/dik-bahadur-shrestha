@@ -215,7 +215,7 @@ export function AdminDashboard({
             : {}),
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         setAuthError(data.error || "Invalid credentials.");
         return;
@@ -225,7 +225,14 @@ export function AdminDashboard({
       setRecoveryCode("");
       setUseRecoveryCode(false);
       setAuthenticated(true);
-      await refreshDashboard();
+      try {
+        await refreshDashboard();
+      } catch {
+        setBanner({
+          type: "error",
+          text: "Signed in, but failed to load dashboard data. Please refresh.",
+        });
+      }
     } catch {
       setAuthError("Network error while signing in.");
     } finally {

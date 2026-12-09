@@ -147,4 +147,3 @@ GRANT SELECT ON TABLE schema_migrations TO portfolio_app;
 5. **Post-Incident:**
    - Rotate `ADMIN_TOTP_SECRET` if MFA device/seed exposure is suspected.
    - Document root cause and tighten rate limits or WAF rules as needed.
-
