@@ -483,6 +483,15 @@ export function AdminDashboard({
               >
                 {authLoading ? "Verifying..." : "Sign In"}
               </button>
+
+              <div className="pt-1 text-center">
+                <a
+                  href={`${basePath}/admin/forgot-password`}
+                  className="text-xs text-[var(--ink-muted)] underline underline-offset-4 hover:text-[var(--ink-primary)]"
+                >
+                  Forgot password?
+                </a>
+              </div>
             </form>
           )}
 

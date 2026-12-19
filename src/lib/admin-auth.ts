@@ -14,6 +14,7 @@ import {
   dbGetAdminMfaSettings,
   decryptMfaSecret,
 } from "./db/repositories/mfa";
+import { dbGetActiveAdminPasswordHash } from "./db/repositories/password-reset";
 import {
   dbCreateAdminSession,
   dbPruneExpiredAdminSessions,
@@ -92,17 +93,62 @@ function getSessionSecret(): string | null {
 }
 
 /**
- * Fingerprint tied to current admin credentials so rotating ADMIN_SESSION_SECRET
- * or ADMIN_PASSWORD_HASH immediately invalidates all existing sessions.
+ * Fingerprint tied to current active admin credentials (DB override or env bootstrap)
+ * so rotating ADMIN_SESSION_SECRET or resetting the password immediately invalidates
+ * all existing sessions.
  */
-function getCredentialFingerprint(): string | null {
+async function getCredentialFingerprint(): Promise<string | null> {
   const secret = getSessionSecret();
   if (!secret) return null;
-  const passwordMaterial = isProduction()
-    ? process.env.ADMIN_PASSWORD_HASH?.trim()
-    : process.env.ADMIN_PASSWORD_HASH?.trim() || process.env.ADMIN_PASSWORD?.trim();
+  const dbHash = await dbGetActiveAdminPasswordHash();
+  const passwordMaterial =
+    (isValidScryptHash(dbHash ?? undefined) ? dbHash : null) ||
+    (isProduction()
+      ? process.env.ADMIN_PASSWORD_HASH?.trim()
+      : process.env.ADMIN_PASSWORD_HASH?.trim() || process.env.ADMIN_PASSWORD?.trim());
   if (!passwordMaterial) return null;
   return sha256Hex(`${secret}:${passwordMaterial}`);
+}
+
+export function getConfiguredRecoveryEmail(): string | null {
+  const raw = process.env.ADMIN_RECOVERY_EMAIL?.trim().toLowerCase();
+  if (!raw || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw)) return null;
+  return raw;
+}
+
+export function verifyRecoveryEmailMatches(candidateEmail: string): boolean {
+  const expected = getConfiguredRecoveryEmail();
+  const normalized = candidateEmail.trim().toLowerCase();
+  if (!expected || !normalized) return false;
+  return crypto.timingSafeEqual(
+    hashTextBuffer(normalized),
+    hashTextBuffer(expected)
+  );
+}
+
+export function validateNewAdminPassword(password: string): string | null {
+  if (typeof password !== "string" || password.length < 12 || password.length > 128) {
+    return "Password must be between 12 and 128 characters.";
+  }
+  if (!/[A-Z]/.test(password)) {
+    return "Password must include at least one uppercase letter.";
+  }
+  if (!/[a-z]/.test(password)) {
+    return "Password must include at least one lowercase letter.";
+  }
+  if (!/[0-9]/.test(password)) {
+    return "Password must include at least one number.";
+  }
+  if (!/[^A-Za-z0-9]/.test(password)) {
+    return "Password must include at least one symbol.";
+  }
+  return null;
+}
+
+export function hashAdminPassword(password: string): string {
+  const salt = crypto.randomBytes(16);
+  const derivedKey = crypto.scryptSync(password, salt, 64);
+  return `scrypt:${salt.toString("hex")}:${derivedKey.toString("hex")}`;
 }
 
 export function isTotpEnabled(): boolean {
@@ -256,21 +302,32 @@ export function isAdminConfigured(): boolean {
   );
 }
 
-export function verifyAdminPassword(candidate: string): boolean {
+function verifyScryptHash(candidate: string, scryptHash: string): boolean {
+  const [, saltHex, expectedKeyHex] = scryptHash.split(":");
+  try {
+    const salt = Buffer.from(saltHex, "hex");
+    const expectedKey = Buffer.from(expectedKeyHex, "hex");
+    const derivedKey = crypto.scryptSync(candidate, salt, expectedKey.length);
+    if (derivedKey.length !== expectedKey.length) return false;
+    return crypto.timingSafeEqual(derivedKey, expectedKey);
+  } catch {
+    return false;
+  }
+}
+
+export async function verifyAdminPassword(candidate: string): Promise<boolean> {
   if (!candidate) return false;
 
+  // Priority 1: DB-persisted password hash (set via verified Super Admin password reset)
+  const dbHash = await dbGetActiveAdminPasswordHash();
+  if (isValidScryptHash(dbHash ?? undefined)) {
+    return verifyScryptHash(candidate, dbHash!);
+  }
+
+  // Priority 2: Environment bootstrap scrypt hash
   const scryptHash = process.env.ADMIN_PASSWORD_HASH;
   if (isValidScryptHash(scryptHash)) {
-    const [, saltHex, expectedKeyHex] = scryptHash.split(":");
-    try {
-      const salt = Buffer.from(saltHex, "hex");
-      const expectedKey = Buffer.from(expectedKeyHex, "hex");
-      const derivedKey = crypto.scryptSync(candidate, salt, expectedKey.length);
-      if (derivedKey.length !== expectedKey.length) return false;
-      return crypto.timingSafeEqual(derivedKey, expectedKey);
-    } catch {
-      return false;
-    }
+    return verifyScryptHash(candidate, scryptHash);
   }
 
   // Plaintext fallback strictly forbidden in production
@@ -297,7 +354,7 @@ export async function createAdminSession(input: {
   clientIp: string;
   userAgent: string;
 }): Promise<string | null> {
-  const fingerprint = getCredentialFingerprint();
+  const fingerprint = await getCredentialFingerprint();
   if (!fingerprint) return null;
 
   // Rotate: revoke any prior session cookie carried on login
@@ -344,7 +401,7 @@ export async function verifyAdminSession(
     return false;
   }
 
-  const fingerprint = getCredentialFingerprint();
+  const fingerprint = await getCredentialFingerprint();
   if (!fingerprint) return false;
 
   const tokenHash = hashSessionToken(rawToken);

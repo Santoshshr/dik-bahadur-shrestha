@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
       ? body.recoveryCode
       : "";
 
-  const passwordValid = verifyAdminPassword(password);
+  const passwordValid = await verifyAdminPassword(password);
   const mfaResult = passwordValid
     ? await verifyAdminMfaChallenge({ totpCode, recoveryCode })
     : { ok: false };

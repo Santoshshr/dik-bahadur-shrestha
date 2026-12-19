@@ -45,7 +45,9 @@ GRANT SELECT, INSERT, UPDATE ON TABLE
   projects,
   skills,
   site_content,
-  admin_mfa_settings
+  admin_mfa_settings,
+  admin_credentials,
+  admin_password_resets
 TO portfolio_app;
 
 -- 4. Runtime tables that require cleanup/deletion of expired/removed records
